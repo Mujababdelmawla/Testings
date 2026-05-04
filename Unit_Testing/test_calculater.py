@@ -5,3 +5,8 @@ def test_add():
 
 def test_multiple():
     assert multiple(90, 10) == 900
+
+
+
+
+# pytest --cov=calculater.py
