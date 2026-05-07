@@ -1,0 +1,20 @@
+name: SonarQube Scan
+on:
+  push:
+    branches: [ main ]
+jobs:
+  scan:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v2
+      - uses: actions/setup-java@v2
+        with:
+          java-version: '11'
+      - name: Run SonarQube Scanner
+        run: |
+          brew install sonar-scanner
+          sonar-scanner \
+            -Dsonar.projectKey=my-python-app \
+            -Dsonar.sources=. \
+            -Dsonar.host.url=http://<your_ip>:9000 \
+            -Dsonar.login=${{ secrets.SONAR_TOKEN }}
